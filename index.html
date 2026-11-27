@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0b08">
+<title>Official Gazette of the Republic of Maya</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230c0b08' stroke='%23c9a24b' stroke-width='2'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='%23c9a24b' font-family='serif'%3EM%3C/text%3E%3C/svg%3E">
+  <script type="module" crossorigin src="/the-maya-verse/assets/index-CZ6SOd2O.js"></script>
+  <link rel="stylesheet" crossorigin href="/the-maya-verse/assets/index-Bm2qEYPR.css">
+</head>
+<body class="locked">
+
+<!-- ============ THE GATE ============ -->
+<section id="gate" aria-labelledby="gate-title">
+  <div class="gate-door gate-door--l" aria-hidden="true"></div>
+  <div class="gate-door gate-door--r" aria-hidden="true"></div>
+  <div class="gate-inner">
+    <svg class="seal" viewBox="0 0 200 200" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width=".6">
+        <circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="90" stroke-width="1.6"/>
+        <circle cx="100" cy="100" r="62"/><circle cx="100" cy="100" r="58" stroke-dasharray="1 3.2"/>
+        <g class="seal-rays"></g>
+      </g>
+      <text x="100" y="119" text-anchor="middle" class="seal-m">M</text>
+    </svg>
+    <p class="eyebrow">Restricted &middot; Republic of Maya</p>
+    <h1 id="gate-title" class="gate-title">Identify yourself, citizen.</h1>
+    <p class="gate-hint">State the date it began.<br><span>Day &middot; month &middot; year &mdash; five digits.</span></p>
+    <form id="gate-form" autocomplete="off">
+      <label class="sr" for="gate-input">Five digit access code</label>
+      <div class="slots" id="slots">
+        <i></i><i></i><i></i><i></i><i></i>
+        <input id="gate-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="gate-msg">
+      </div>
+    </form>
+    <p id="gate-msg" class="gate-msg" role="status" aria-live="polite">&nbsp;</p>
+    <div class="stamp stamp--denied" id="stamp-denied" aria-hidden="true">Denied</div>
+    <div class="stamp stamp--ok" id="stamp-ok" aria-hidden="true">Approved</div>
+  </div>
+</section>
+
+<!-- ============ THE GAZETTE ============ -->
+<main id="site" aria-hidden="true">
+  <div class="grain" aria-hidden="true"></div>
+  <button class="sound" id="sound" type="button" aria-pressed="true" aria-label="Sound effects">♪ <span>on</span></button>
+
+  <!-- I. PROCLAMATION -->
+  <header class="hero" id="top">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow reveal">Official Gazette &middot; Issue No.&nbsp;6 &middot; Half-year edition</p>
+        <h2 class="hero-title" aria-label="The Republic of Maya">
+          <span class="line"><span class="reveal-line" style="--d:.5s">The Republic</span></span>
+          <span class="line"><span class="reveal-line" style="--d:.7s">of <em>Maya</em></span></span>
+        </h2>
+        <p class="hero-sub reveal" style="--d:1.3s">Founded <b>29&thinsp;·&thinsp;05&thinsp;·&thinsp;25</b>.<br>Population: one citizen.<br>Leader: <i>her.</i></p>
+        <p class="hero-cue reveal" style="--d:2s"><span>Read the decrees, citizen</span><i></i></p>
+      </div>
+      <figure class="portrait" id="portrait">
+        <div class="portrait-frame">
+          <div class="portrait-mask">
+            <img src="/the-maya-verse/img/her.jpg" width="1086" height="1448" alt="Maya, in a dark military dress uniform with gold epaulettes, a red sash and a peaked cap, smiling and holding a phone to her chest.">
+          </div>
+          <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
+        </div>
+        <figcaption>The Supreme Leader, in full regalia. <span class="hand">(she dresses very well)</span></figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <!-- II. PREAMBLE -->
+  <section class="preamble" data-scrub-words>
+    <div class="pin">
+      <p class="eyebrow">Preamble</p>
+      <p class="words big" data-words>We, the sole citizen of this republic, being of sound mind, soft heart and mild disposition, do hereby record that we have been ruled, thoroughly, lovingly and without a single election, by the most elegant dictator ever to hold a negotiation. Long may she reign. Here are the laws.</p>
+    </div>
+  </section>
+
+  <!-- III. THE LAWS: entrance -->
+  <section class="lawgate" id="lawgate" aria-labelledby="lawgate-h">
+    <div class="lawgate-in">
+      <p class="eyebrow">The Penal Code of the Republic</p>
+      <h2 id="lawgate-h">The Laws<br>of the <em>Land.</em></h2>
+      <p class="lawgate-sub">Citizens are advised that the following laws are binding, retroactive, and subject to change without notice. Ignorance is no defence. She will know.</p>
+      <div class="lawgate-actions">
+        <button type="button" class="btn-gold" id="laws-read">Read the Laws</button>
+        <button type="button" class="btn-line" id="laws-skip">Skip, at my own peril ↓</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- III-b. THE LAWS: one card each -->
+  <section class="laws" id="laws" hidden aria-label="The laws of the Republic, one card at a time">
+    <div class="laws-top">
+      <p class="eyebrow" id="laws-count" aria-live="polite">Law I of VII</p>
+      <div class="laws-dots" id="laws-dots" aria-hidden="true"></div>
+    </div>
+    <div class="laws-deck" id="laws-deck" tabindex="0" aria-label="Laws. Use the left and right arrow keys, swipe, or the buttons.">
+      <article class="law" aria-label="Law I: On Authority">
+        <header><span class="law-num">I</span><h3>On Authority</h3></header>
+        <p>The Supreme Leader governs the relationship. Elections are not scheduled. Appeals are not accepted. The citizen has never once been asked.</p>
+        <span class="law-stamp" aria-hidden="true">Ratified</span>
+      </article>
+
+      <article class="law law--slap" id="slap" aria-label="Law II: On Slapping">
+        <header><span class="law-num">II</span><h3>On Slapping</h3></header>
+        <p>The Leader loves to slap the citizen. This is permitted. Every third enforcement shall be a kick. The citizen is, for the record, fine.</p>
+        <div class="slapstage" id="slapstage" aria-hidden="true"></div>
+        <div class="slap-row">
+          <button class="slapbtn" id="slapbtn" type="button">Enforce Law II <span id="slapcount" aria-live="polite">0</span></button>
+          <p class="slapnote hand" id="slapnote" aria-live="polite"></p>
+        </div>
+        <span class="law-stamp" aria-hidden="true">Ratified</span>
+      </article>
+
+      <article class="law" aria-label="Law III: On Date Nights">
+        <header><span class="law-num">III</span><h3>On Date Nights</h3></header>
+        <p>We are cursed. Every date night shall include one fight. It has been studied. It has been ruled upon. The curse stands, and so do we.</p>
+        <span class="law-stamp" aria-hidden="true">Ratified</span>
+      </article>
+
+      <article class="law" aria-label="Law IV: On Negotiation">
+        <header><span class="law-num">IV</span><h3>On Negotiation</h3></header>
+        <p>The Leader studies law and is a damn good negotiator. The citizen has stopped contesting the terms. He signs where she points.</p>
+        <span class="law-stamp" aria-hidden="true">Ratified</span>
+      </article>
+
+      <article class="law law--cats" id="cats" aria-label="Law V: On Cats">
+        <header><span class="law-num">V</span><h3>On Cats</h3></header>
+        <p>The Leader adores her cat Freddie: grey fur, hazel eyes. The citizen, under oath, must declare a preference.</p>
+        <p class="choose-hint"><span>Choose one.</span> You must. Under oath. The Leader is watching.</p>
+        <div class="catpick catpick--photos" role="group" aria-label="Which cat does the citizen prefer? Choose one.">
+          <button type="button" data-cat="freddie"><span class="cp-img"><img src="/the-maya-verse/img/cats/freddie.jpg" width="900" height="1100" loading="lazy" alt="Freddie, a fluffy grey cat, asleep on an orange blanket."></span><b>Freddie</b><small>grey · hazel eyes</small><em class="cp-pick">I choose Freddie</em></button>
+          <button type="button" data-cat="casper"><span class="cp-img"><img src="/the-maya-verse/img/cats/casper.jpg" width="900" height="1100" loading="lazy" alt="Casper, a fluffy white cat with blue eyes, looking at the camera."></span><b>Casper</b><small>white · blue eyes</small><em class="cp-pick">I choose Casper</em></button>
+        </div>
+        <p class="catverdict" id="catverdict" aria-live="polite"></p>
+        <span class="law-stamp" aria-hidden="true">Ratified</span>
+        <span class="treason" id="treason" aria-hidden="true">Treason</span>
+      </article>
+
+      <article class="law" aria-label="Law VI: On Provisions">
+        <header><span class="law-num">VI</span><h3>On Provisions</h3></header>
+        <p>M&amp;Ms are legal tender. Cookies are the Leader's own, and by every reliable account she is the Cookie Monster. Orzo with shrimp in a cream sauce is declared the national dish. TRUFF is permitted on everything.</p>
+        <span class="law-stamp" aria-hidden="true">Ratified</span>
+      </article>
+
+      <article class="law" aria-label="Law VII: On Appearances">
+        <header><span class="law-num">VII</span><h3>On Appearances</h3></header>
+        <p>The Leader has really good taste and dresses beautifully. She is skinny, and believes she is not. On this one matter, and this matter only, the citizen formally overrules the Supreme Leader. <span class="hand">Overruled.</span></p>
+        <span class="law-stamp" aria-hidden="true">Ratified</span>
+      </article>
+    </div>
+    <div class="laws-nav">
+      <button type="button" id="laws-prev" aria-label="Previous law">←</button>
+      <button type="button" class="btn-gold laws-next" id="laws-next">Next law →</button>
+      <a href="#where" class="btn-gold laws-onward" id="laws-onward" hidden>On to where it began ↓</a>
+    </div>
+  </section>
+
+  <!-- IV. WHERE WE MET -->
+  <section class="where" id="where" aria-labelledby="where-h">
+    <div class="where-track" id="where-track">
+      <div class="where-stage">
+        <div id="wmap" class="wmap" role="application" aria-label="Satellite view of Warren Field, Vancouver, where we met"></div>
+        <div class="wtint" aria-hidden="true"></div>
+        <div class="wveil" aria-hidden="true"></div>
+        <svg class="wcircle" viewBox="0 0 300 300" aria-hidden="true"><circle class="w-pulse" cx="150" cy="150" r="14"/><path class="w-scrawl" d="M150 62 C 230 58, 262 130, 246 190 C 228 252, 126 262, 80 214 C 40 170, 62 92, 130 70 C 168 58, 212 70, 232 98"/></svg>
+        <div class="whud" aria-hidden="true">
+          <p class="eyebrow">Where we met</p>
+          <p class="w-scale" id="w-scale">Planet Earth</p>
+          <p class="w-coord" id="w-coord">00.0000° N &nbsp; 000.0000° W</p>
+          <p class="w-load" id="w-load" aria-live="off"></p>
+        </div>
+        <div class="w-cue" id="w-cue" aria-hidden="true"><span class="w-cue-t">Scroll to zoom in</span><i class="w-cue-m"><b></b></i><i class="w-cue-c"></i></div>
+        <h2 id="where-h" class="sr">Where we met: Warren Field, Vancouver</h2>
+        <div class="wtext" aria-hidden="true">
+          <p class="wt" data-a="0" data-z="0.2">Out of everywhere on Earth,</p>
+          <p class="wt" data-a="0.34" data-z="0.58">one city,</p>
+          <p class="wt" data-a="0.62" data-z="0.84">one field.</p>
+        </div>
+        <div class="wend" id="wend">
+          <p class="wend-date">29 · 05 · 25</p>
+          <p class="wend-big">It started <em>here.</em></p>
+          <p class="wend-sub hand">warren field, vancouver</p>
+          <div class="wend-actions">
+            <button type="button" id="w-explore" class="btn-gold">Look around</button>
+            <a class="btn-line" href="https://maps.app.goo.gl/BP1ZHAaD6DKn9CoH9" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>
+          </div>
+        </div>
+        <button type="button" id="w-done" class="w-done" hidden>Back to scrolling ↓</button>
+        <p class="w-fallback" id="w-fallback" hidden>The satellite imagery couldn't load, but the spot is the same: <a href="https://maps.app.goo.gl/BP1ZHAaD6DKn9CoH9" target="_blank" rel="noopener noreferrer">49.2571° N, 123.2425° W ↗</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- V. TERRITORIES -->
+  <section class="territories" id="territories">
+    <div class="terr-head">
+      <p class="eyebrow">Territories</p>
+      <h3 class="section-title">Where we've <em>been</em>.</h3>
+      <p class="terr-lede">Every territory holds more than it shows. Tap one to open its memories.</p>
+    </div>
+    <div class="map-wrap">
+      <svg class="map" id="map" viewBox="0 0 1000 360" role="group" aria-label="Map of three territories, each holding a pile of photographs">
+        <g class="grat" id="grat"></g>
+        <path id="route" class="route" d=""/>
+      </svg>
+    </div>
+    <p class="terr-after hand">Then the long distance. A long, <u>long</u> time of it.<br>Then a job in London, where she is.<br>Border: <b>open.</b></p>
+  </section>
+
+  <dialog id="capsule" class="capsule" aria-labelledby="cap-title">
+    <div class="cap-top">
+      <div><p class="eyebrow" id="cap-kicker">Memory capsule</p><h3 id="cap-title" class="cap-title">London</h3></div>
+      <p class="cap-count" id="cap-count" aria-live="polite">01 / 13</p>
+      <button type="button" class="cap-close" id="cap-close" aria-label="Close and return to the map">Back to the map ✕</button>
+    </div>
+    <div class="deck" id="deck" tabindex="0" aria-label="Photographs. Use the left and right arrow keys, swipe, or the buttons to move through them."></div>
+    <div class="cap-nav">
+      <button type="button" id="cap-prev" aria-label="Previous photograph">←</button>
+      <p class="cap-hint">drag, swipe, or use ← →</p>
+      <button type="button" id="cap-next" aria-label="Next photograph">→</button>
+    </div>
+  </dialog>
+
+  <!-- VI. THE CITIZEN -->
+  <section class="citizen" id="citizen">
+    <div class="citizen-grid">
+      <figure class="proof reveal">
+        <div class="proof-img">
+          <img src="/the-maya-verse/img/him.jpg" width="1700" height="1133" loading="lazy" alt="Bubbers in a black suit and navy tie with a white calla lily on the lapel, eyes closed, lips pushed into a pout.">
+          <svg class="circle-mark" viewBox="0 0 300 220" aria-hidden="true"><path d="M52 112 C 40 40, 200 14, 252 70 C 292 120, 220 200, 128 192 C 60 186, 30 140, 66 78 C 90 40, 150 30, 190 38"/></svg>
+        </div>
+        <figcaption><span class="hand">exhibit B &mdash; wearing the suit, as required</span></figcaption>
+      </figure>
+      <div class="dossier reveal">
+        <p class="eyebrow">Citizen File</p>
+        <h3 class="section-title">The <em>sole</em> citizen.</h3>
+        <dl>
+          <div><dt>Name</dt><dd>Bubbers <small>(what she calls him; he answers)</small></dd></div>
+          <div><dt>Temperament</dt><dd>Chill. Relaxed. Easily governed.</dd></div>
+          <div><dt>Condition</dt><dd>Driven crazy, regularly, by the Leader.</dd></div>
+          <div><dt>Wardrobe</dt><dd>A suit. Always. Even at Winter Wonderland.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="day" id="day" aria-label="A day in the life of the Citizen: an animated story">
+    <div class="day-title" id="day-title">
+      <p class="eyebrow">An animated record</p>
+      <h2>A Day in the Life<br>of the <em>Citizen</em></h2>
+      <p class="day-date">Sunday &nbsp;·&nbsp; 22 November</p>
+      <a class="day-skip" href="#pumpkin">Skip the cartoon ↓</a>
+    </div>
+    <div class="day-hud" id="day-hud" aria-hidden="true">
+      <span class="hud-time" id="hud-time">10:00 AM</span>
+      <span class="hud-status" id="hud-status"><i></i><b id="hud-status-t">National status: calm</b></span>
+    </div>
+    <div id="scenes"></div>
+  </section>
+
+  <!-- VII. THE PUMPKIN FIELD -->
+  <section class="pumpkin" id="pumpkin">
+    <div class="pumpkin-track" id="pumpkin-track">
+      <div class="pumpkin-stage">
+        <figure class="print" id="print">
+          <div class="print-inner"><img src="/the-maya-verse/img/us.jpg" width="1500" height="2000" loading="lazy" alt="Maya and Bubbers at a night-time pumpkin farm under strings of lights, smiling at each other, her hand resting on a pumpkin in front of them."></div>
+          <span class="glow"></span>
+        </figure>
+        <div class="pumpkin-words" id="pumpkin-words">
+          <p class="hand pw-1">the pumpkin farm.</p>
+          <p class="pw-2">We had so much fun here.</p>
+          <p class="pw-3">That's when it settled in, how blessed I am to be so close to you…</p>
+          <div class="strip-wrap pw-4">
+            <div class="strip" role="group" aria-label="Frames from the same night. Choose one to look at it, or use the left and right arrow keys.">
+              <button type="button" class="st on" data-full="img/us.jpg" aria-label="Show frame 1 of 6" aria-current="true"><img src="/the-maya-verse/img/us-t.jpg" alt="" loading="lazy"></button><button type="button" class="st" data-full="img/london/london-04.jpg" aria-label="Show frame 2 of 6"><img src="/the-maya-verse/img/london/london-04-t.jpg" alt="" loading="lazy"></button><button type="button" class="st" data-full="img/london/london-05.jpg" aria-label="Show frame 3 of 6"><img src="/the-maya-verse/img/london/london-05-t.jpg" alt="" loading="lazy"></button><button type="button" class="st" data-full="img/london/london-06.jpg" aria-label="Show frame 4 of 6"><img src="/the-maya-verse/img/london/london-06-t.jpg" alt="" loading="lazy"></button><button type="button" class="st" data-full="img/london/london-07.jpg" aria-label="Show frame 5 of 6"><img src="/the-maya-verse/img/london/london-07-t.jpg" alt="" loading="lazy"></button><button type="button" class="st" data-full="img/london/london-08.jpg" aria-label="Show frame 6 of 6"><img src="/the-maya-verse/img/london/london-08-t.jpg" alt="" loading="lazy"></button>
+            </div>
+            <p class="strip-hint">tap a frame · or swipe the photo</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIII. THE FINAL AMENDMENT -->
+  <section class="amend" id="amend">
+    <div class="amend-track" id="amend-track">
+      <div class="amend-stage">
+        <p class="eyebrow">Final amendment</p>
+        <div class="amend-doc" id="amend-doc">
+          <div class="am-old" id="am-old">
+            <p class="am-h">Article I, as previously enacted:</p>
+            <p class="am-l">Citizenship of the Republic of Maya <b>may be revoked</b>, at the Leader's discretion, for any of the following:</p>
+            <ul class="am-list">
+              <li><s>Being late.</s></li>
+              <li><s>Choosing Casper.</s></li>
+              <li><s>Not knowing where the bag is, was, or should have been.</s></li>
+              <li><s>Being right about Border Services.</s></li>
+              <li><s>Knowing where the birria is, and saying so.</s></li>
+            </ul>
+            <p class="am-rep" aria-hidden="true">Repealed</p>
+          </div>
+          <div class="am-newg" id="am-new">
+            <p class="am-new">In its place:</p>
+            <p class="am-big">Citizenship of this republic <em>cannot be revoked.</em></p>
+            <p class="am-small">It survived the bag. It survived Dubai. It will survive the date-night fight that is probably coming, and the one after that. Applications to leave will not be accepted, and were never wanted.</p>
+            <p class="am-hope">Section II. The Republic also hopes that one day the Leader gets her twins, and rules them the way she rules everyone: firm hand, softest heart.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IX. THE LETTER -->
+  <section class="letter" id="letter">
+    <div class="letter-wrap">
+      <div class="letter-text" id="letter-text">
+        <span data-p class="l-name">Maya,</span>
+        <span data-p>I tried writing this a few times, and every version came out either too funny or too serious. So you get both.</span>
+        <span data-p>We met on the 29th of May, on a field in Vancouver. Then came a very long stretch of missing you from far away, and then a job in London, which was, let's be honest, mostly a way of ending up wherever you are.</span>
+        <span data-p>Since then: Dubai, Vancouver, London. Too much food, ordered from everywhere and finished by me after your one bite. A fight on every date night. A field full of pumpkins. I call you the Dictator because you run everything, and I have never once wanted a revolution.</span>
+        <span data-p>But under all of the laws and the panic and the chaos, it's much simpler than that. I just love doing life with you. Any Sunday. Any country.</span>
+        <span data-p class="l-turn">I never know how to say this properly.</span>
+        <span data-p class="l-turn">So here is the only true version I have.</span>
+        <span data-p class="l-last">I don't know what I would do without you.</span>
+        <span data-p class="sign">Happy semi-anniversary, bubbers.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="coda" id="coda" aria-label="The end">
+    <figure class="coda-photo" id="coda-photo">
+      <img src="/the-maya-verse/img/london/london-09.jpg" width="1600" height="1200" loading="lazy" alt="Maya and Bubbers, close together in a selfie under purple-lit trees, she is blowing a small kiss.">
+    </figure>
+    <p class="coda-date">29 · 05 · 25</p>
+  </section>
+</main>
+
+</body>
+</html>
